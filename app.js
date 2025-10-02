@@ -48,7 +48,7 @@ app.use(
 
 const sessionConfig = {
   name: "sessiongoodtimelog",
-  secret: "cipollina",
+  secret: process.env.SESSION_SECRET,
   resave: false,
   saveUninitialized: true,
   store: connectMongo.create({
@@ -57,7 +57,7 @@ const sessionConfig = {
   }),
   cookie: {
     httpOnly: true,
-    secure: false, // Da rivedere in fase di pubblicazione reale
+    secure: true,
     sameSite: "strict",
     maxAge: 1000 * 60 * 60 * 24 * 7,
   },
