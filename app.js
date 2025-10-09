@@ -47,7 +47,6 @@ app.use(
 );
 
 const sessionConfig = {
-  name: "sessiongoodtimelog",
   secret: process.env.SESSION_SECRET,
   resave: false,
   saveUninitialized: true,
@@ -57,7 +56,7 @@ const sessionConfig = {
   }),
   cookie: {
     httpOnly: true,
-    secure: true,
+    secure: false,
     sameSite: "strict",
     maxAge: 1000 * 60 * 60 * 24 * 7,
   },

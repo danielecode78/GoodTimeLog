@@ -4,7 +4,14 @@ module.exports.renderRegister = (req, res) => {
   res.render("users/register");
 };
 
-module.exports.makeRegister = async (req, res, next) => {
+module.exports.makeRegister = async (req, res) => {
+  // const { username, password, email } = req.body.user;
+  // const user = new User({ username, email });
+  // const registeredUser = await User.register(user, password);
+  // req.login(registeredUser, (err) => {
+  //   if (err) throw err;
+  //   res.redirect("/experiences");
+  // });
   req.flash("error", "Versione TEST. Non è possibile registrarsi");
   return res.redirect("/register");
 };
